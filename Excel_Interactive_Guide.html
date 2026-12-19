@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Interactive Guide: click any tool</title>
+<style>
+:root{--g:#1d6f42;--gd:#155230;--bg:#f3f3f3;--pan:#fff;--ink:#222;--mut:#666;--line:#d4d4d4;--hi:#d6ebdf;--sel:#cfe8d8;--k:#eee}
+@media (prefers-color-scheme:dark){:root{--bg:#202020;--pan:#2b2b2b;--ink:#eaeaea;--mut:#a8a8a8;--line:#444;--hi:#2f4a3a;--sel:#2f4a3a;--k:#3a3a3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Segoe UI",Calibri,Arial,sans-serif}
+.title{background:var(--g);color:#fff;padding:6px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.title b{font-size:15px}
+.title input{margin-left:auto;padding:4px 8px;border:0;border-radius:3px;min-width:180px;font:inherit}
+.qat span{cursor:pointer;padding:2px 6px;border-radius:3px}.qat span:hover{background:var(--gd)}
+.tabs{background:var(--g);display:flex;overflow-x:auto;padding:0 6px}
+.tab{padding:7px 14px;color:#fff;cursor:pointer;white-space:nowrap;border:0;background:none;font:inherit}
+.tab.on{background:var(--pan);color:var(--g);font-weight:600}
+.ribbon{background:var(--pan);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:6px 4px;min-height:112px}
+.grp{padding:0 8px;border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0}
+.btns{display:flex;flex-wrap:wrap;gap:2px;flex:1;align-content:flex-start;max-width:330px}
+.glabel{text-align:center;font-size:11px;color:var(--mut);padding-top:3px}
+.t{width:62px;min-height:62px;border:1px solid transparent;background:none;border-radius:3px;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px}
+.t i{font-style:normal;font-size:22px;line-height:26px}
+.t span{font-size:11px;text-align:center;line-height:1.15}
+.t:hover{background:var(--hi);border-color:var(--g)}
+.t.on{background:var(--sel);border-color:var(--g)}
+.info{background:var(--pan);border:2px solid var(--g);border-radius:4px;margin:8px;padding:10px 14px;display:flex;gap:14px;align-items:flex-start;min-height:84px}
+.info .ic{font-size:34px;line-height:1}
+.info h2{margin:0 0 2px;font-size:17px;color:var(--g)}
+.info p{margin:2px 0}
+kbd{background:var(--k);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 7px;font:13px Consolas,monospace}
+.loc{color:var(--mut);font-size:12px}
+.fbar{display:flex;gap:6px;padding:4px 8px;background:var(--pan);border-top:1px solid var(--line);align-items:center}
+.nb{width:80px;border:1px solid var(--line);padding:2px 6px;cursor:pointer;background:var(--pan)}
+.fx{cursor:pointer;padding:2px 8px;font-style:italic;font-weight:700;color:var(--g);border:1px solid var(--line)}
+.fv{flex:1;border:1px solid var(--line);padding:2px 8px;cursor:text;min-height:24px;background:var(--pan)}
+.gw{overflow:auto;background:var(--pan);margin:0 8px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+td,th{border:1px solid var(--line);padding:2px 8px;height:23px;white-space:nowrap}
+th{background:var(--k);font-weight:400;text-align:center;cursor:pointer;color:var(--mut)}
+td{cursor:cell}td.s{outline:2px solid var(--g);outline-offset:-2px;background:var(--hi)}
+th:first-child{width:36px}
+.sheets{display:flex;gap:2px;padding:4px 8px;align-items:center}
+.sh{padding:3px 14px;cursor:pointer;background:var(--k);border:1px solid var(--line)}
+.sh.on{background:var(--pan);color:var(--g);font-weight:600;border-bottom:3px solid var(--g)}
+.stat{background:var(--g);color:#fff;display:flex;gap:16px;padding:3px 12px;font-size:12px;flex-wrap:wrap}
+.stat span{cursor:pointer}
+.res{position:absolute;background:var(--pan);color:var(--ink);border:1px solid var(--line);max-height:260px;overflow:auto;z-index:9;right:12px;top:40px;min-width:260px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.res div{padding:5px 10px;cursor:pointer;border-bottom:1px solid var(--line)}.res div:hover{background:var(--hi)}
+.hint{margin:6px 10px;color:var(--mut);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="title">
+<span class="qat"><span data-q="Save|💾|Saves your workbook.|Ctrl + S|Quick Access Toolbar">💾</span><span data-q="Undo|↶|Reverses your last action (can repeat many times).|Ctrl + Z|Quick Access Toolbar">↶</span><span data-q="Redo|↷|Repeats an action you undid.|Ctrl + Y|Quick Access Toolbar">↷</span></span>
+<b>Book1 - Excel</b>
+<input id="q" placeholder="Search a tool (Alt + Q)" autocomplete="off">
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="ribbon" id="rib"></div>
+<div class="info" id="info"><div class="ic">👆</div><div><h2>Click any tool</h2><p>Click a ribbon button, the Name Box, formula bar, a cell, column header, sheet tab or status bar item. This box shows what it does and its shortcut.</p></div></div>
+<div class="fbar"><div class="nb" data-q="Name Box|🏷️|Shows the address of the selected cell. Type a cell or range name (like B2:D10) and press Enter to jump there.|Ctrl + G or F5 (Go To)|Left of Formula Bar" id="nb">A1</div><div class="fx" data-q="Insert Function (fx)|ƒx|Opens the function wizard to search and insert any formula.|Shift + F3|Left of Formula Bar">fx</div><div class="fv" id="fv" data-q="Formula Bar|✏️|Shows and edits the contents or formula of the selected cell. Expand it for long formulas.|F2 (edit cell), Ctrl + Shift + U (expand bar)|Above the grid"></div></div>
+<div class="gw"><table id="grid"></table></div>
+<div class="sheets"><span class="sh on" data-q="Sheet Tab|📄|Each tab is one worksheet. Click to switch; double-click to rename; right-click for move, copy, color, hide.|Ctrl + PgDn / Ctrl + PgUp to switch|Bottom left">Sheet1</span><span class="sh" data-q="Sheet Tab|📄|Each tab is one worksheet. Click to switch; double-click to rename.|Ctrl + PgDn / Ctrl + PgUp|Bottom left">Sheet2</span><span class="sh" data-q="New Sheet (+)|➕|Adds a new worksheet next to the current one.|Shift + F11|Bottom left">+</span></div>
+<div class="stat"><span data-q="Status Bar|📊|Shows quick Sum, Average and Count of selected cells. Right-click it to choose what to display.|No shortcut (right-click the bar)|Bottom">Ready</span><span data-q="Status Bar Summary|Σ|Live Average, Count and Sum of the selected numbers.|No shortcut (select cells and look)|Bottom">Average: 0 &nbsp; Count: 0 &nbsp; Sum: 0</span><span data-q="Zoom Slider|🔍|Zooms the sheet in or out.|Ctrl + Mouse wheel|Bottom right" style="margin-left:auto">Zoom 100%</span></div>
+<p class="hint">Alt-key shortcuts (like Alt, H, B) mean press the keys one after another, not together. Shortcuts are for Windows Excel; on Mac, Ctrl usually becomes Cmd.</p>
+<script>
+// Format per tool: Name|Icon|What it does|Shortcut
+const D={
+"File":[["Backstage",["New|📄|Creates a new blank workbook.|Ctrl + N","Open|📂|Opens an existing workbook.|Ctrl + O","Save|💾|Saves the current workbook.|Ctrl + S","Save As|📥|Saves a copy with a new name, location or format (xlsx, csv, pdf).|F12","Print|🖨️|Opens print preview and settings.|Ctrl + P","Share|🔗|Shares the file with others to view or edit.|Alt + F, Z (varies by version)","Export|📤|Exports to PDF or other formats.|Alt + F, E","Options|⚙️|Opens Excel settings (add-ins, formulas, language, ribbon).|Alt + F, T","Close|❌|Closes the current workbook.|Ctrl + W"]]],
+"Home":[
+["Clipboard",["Paste|📋|Inserts copied or cut content into the selected cell.|Ctrl + V","Cut|✂️|Removes the selection and keeps it on the clipboard.|Ctrl + X","Copy|📑|Copies the selection to the clipboard.|Ctrl + C","Format Painter|🖌️|Copies formatting from one cell to others (double-click to apply repeatedly).|Alt + H, F, P"]],
+["Font",["Font Name|🔤|Changes the typeface.|Alt + H, F, F","Font Size|🔢|Changes text size.|Alt + H, F, S","Increase Font|A⁺|Makes text bigger one step.|Ctrl + Shift + >","Decrease Font|A⁻|Makes text smaller one step.|Ctrl + Shift + <","Bold|𝗕|Makes text bold.|Ctrl + B","Italic|𝑰|Slants the text.|Ctrl + I","Underline|U̲|Underlines the text.|Ctrl + U","Borders|▦|Adds borders around cells.|Alt + H, B (outline: Ctrl + Shift + &)","Fill Color|🪣|Colors the cell background.|Alt + H, H","Font Color|🅰️|Changes text color.|Alt + H, F, C"]],
+["Alignment",["Top Align|⬆️|Aligns text to the top of the cell.|Alt + H, A, T","Middle Align|↕️|Centers text vertically.|Alt + H, A, M","Bottom Align|⬇️|Aligns text to the bottom.|Alt + H, A, B","Align Left|⬅️|Aligns text to the left.|Alt + H, A, L","Center|↔️|Centers text horizontally.|Alt + H, A, C","Align Right|➡️|Aligns text to the right.|Alt + H, A, R","Wrap Text|↩️|Shows long text on multiple lines inside the cell.|Alt + H, W","Merge & Center|⧉|Joins selected cells into one and centers the content.|Alt + H, M, C","Increase Indent|⇥|Moves text away from the left border.|Alt + H, 6","Decrease Indent|⇤|Moves text back toward the left border.|Alt + H, 5"]],
+["Number",["Number Format|🔣|Chooses General, Number, Currency, Date, Time, Text and more.|Ctrl + Shift + ~ (General), Ctrl + 1 (all options)","Currency|💲|Applies currency format.|Ctrl + Shift + $","Percent|％|Shows the value as a percentage.|Ctrl + Shift + %","Comma Style|,|Adds thousands separators.|Alt + H, K","Increase Decimal|.0→|Shows more decimal places.|Alt + H, 0","Decrease Decimal|←.0|Shows fewer decimal places.|Alt + H, 9"]],
+["Styles",["Conditional Formatting|🎨|Colors cells automatically by rules (duplicates, top 10, data bars, color scales).|Alt + H, L","Format as Table|🗂️|Turns a range into a styled Table with filters and auto-expansion.|Ctrl + T or Alt + H, T","Cell Styles|🏷️|Applies ready-made cell styles (Good, Bad, Heading).|Alt + H, J"]],
+["Cells",["Insert|➕|Inserts cells, rows, columns or sheets.|Ctrl + Shift + +","Delete|➖|Deletes cells, rows, columns or sheets.|Ctrl + -","Format|🧱|Sets row height, column width, hide, rename sheet, protect.|Alt + H, O"]],
+["Editing",["AutoSum|Σ|Adds numbers automatically (also Average, Count, Max, Min).|Alt + =","Fill|⬇️|Copies content down, right, up or left; creates series.|Ctrl + D (down), Ctrl + R (right)","Clear|🧹|Clears contents, formats, comments or everything.|Alt + H, E (Delete key clears contents)","Sort & Filter|🔽|Sorts data and turns filter dropdowns on or off.|Ctrl + Shift + L (filter), Alt + H, S","Find & Select|🔍|Finds, replaces or jumps to special cells.|Ctrl + F (find), Ctrl + H (replace), Ctrl + G (Go To)","Analyze Data|✨|AI suggestions and quick insights on your data.|Use Alt key tips (no fixed shortcut)"]]],
+"Insert":[
+["Tables",["PivotTable|🧮|Summarizes large data by dragging fields into rows, columns and values.|Alt + N, V","Recommended PivotTables|💡|Excel suggests useful pivot layouts.|Alt + N, S, P (varies)","Table|🗂️|Converts a range into a Table.|Ctrl + T"]],
+["Illustrations",["Pictures|🖼️|Inserts an image from your device.|Alt + N, P","Shapes|🔷|Inserts rectangles, arrows, callouts and more.|Alt + N, S, H","Icons|⭐|Inserts vector icons.|Alt key tips (Alt + N)","SmartArt|🧩|Inserts diagrams like process and hierarchy.|Alt + N, M"]],
+["Charts",["Recommended Charts|📈|Suggests charts that suit your data.|Alt + N, R, C","Column / Bar Chart|📊|Compares values across categories.|Alt + N, C","Line Chart|📉|Shows trends over time.|Alt + N, N","Pie Chart|🥧|Shows share of a total.|Alt + N, Q","Bar Chart|📶|Horizontal bars for comparing categories.|Alt + N, B","Scatter Chart|⁙|Shows relationship between two numeric variables.|Alt + N, D","Quick Chart|⚡|Instantly inserts a default chart from selected data.|Alt + F1 (on sheet), F11 (new chart sheet)","PivotChart|🔄|Chart linked to a pivot table.|Alt + N, S, Z (varies)"]],
+["Sparklines",["Line Sparkline|〰️|Tiny trend line inside one cell.|Alt + N, S, L","Column Sparkline|▂▅▇|Tiny bars inside one cell.|Alt + N, S, C","Win/Loss Sparkline|±|Shows positive and negative values in a cell.|Alt + N, S, W"]],
+["Filters",["Slicer|🎚️|Click-button filters for tables and pivots.|Alt + N, S, F","Timeline|⏱️|Date-based slicer for pivots.|Alt key tips (Alt + N)"]],
+["Links & Text",["Link|🔗|Inserts a hyperlink to a web page, file or cell.|Ctrl + K","New Note|📝|Adds a simple note to a cell.|Shift + F2","New Comment|💬|Adds a threaded comment you can reply to.|Ctrl + Shift + F2","Text Box|🔲|Inserts a free-floating text box.|Alt + N, X","Header & Footer|📃|Adds page headers and footers for printing.|Alt + N, H","Equation|π|Inserts math equations.|Alt + N, E (or Alt + =)","Symbol|Ω|Inserts special characters like © and €.|Alt + N, U"]]],
+"Page Layout":[
+["Themes",["Themes|🎭|Changes the overall colors, fonts and effects.|Alt + P, T, H"]],
+["Page Setup",["Margins|📏|Sets page margins for printing.|Alt + P, M","Orientation|🔄|Switches Portrait or Landscape.|Alt + P, O","Size|📐|Chooses paper size (A4, Letter).|Alt + P, S, Z","Print Area|🖨️|Sets which cells will be printed.|Alt + P, R","Breaks|✂️|Inserts page breaks.|Alt + P, B","Background|🌄|Adds a background picture to the sheet.|Alt + P, G","Print Titles|🔁|Repeats header rows on every printed page.|Alt + P, T"]],
+["Scale to Fit",["Width / Height / Scale|↔️|Shrinks the sheet to fit a set number of pages.|Alt + P, W / H / S"]],
+["Sheet Options",["Gridlines|▥|Shows or prints cell gridlines.|Alt + P, V, G (view), Alt + P, P, G (print)","Headings|🔠|Shows or prints row numbers and column letters.|Alt + P, V, H"]],
+["Arrange",["Bring Forward / Send Backward|🔼|Changes stacking order of shapes and charts.|Alt key tips (Alt + P)","Align|⚖️|Aligns selected objects.|Alt key tips (Alt + P)"]]],
+"Formulas":[
+["Function Library",["Insert Function|ƒx|Search and insert any function with help.|Shift + F3","AutoSum|Σ|Quickly sums, averages, counts.|Alt + =","Recently Used|🕘|Lists functions you used lately.|Alt + M, R","Financial|🏦|PMT, NPV, IRR, FV and more.|Alt + M, I","Logical|🔀|IF, AND, OR, IFERROR, IFS.|Alt + M, L","Text|🔤|LEFT, MID, TRIM, CONCAT, TEXT.|Alt + M, T","Date & Time|📅|TODAY, DATEDIF, EOMONTH, NETWORKDAYS.|Alt + M, E","Lookup & Reference|🔎|XLOOKUP, VLOOKUP, INDEX, MATCH.|Alt + M, O","Math & Trig|➗|SUM, SUMIFS, ROUND, SUMPRODUCT.|Alt + M, M","More Functions|⋯|Statistical, Engineering, Information functions.|Alt + M, Q"]],
+["Defined Names",["Name Manager|📚|Lists, edits and deletes named ranges.|Ctrl + F3","Define Name|🏷️|Gives a cell or range a readable name.|Alt + M, M, D","Create from Selection|🧷|Makes names from row or column labels.|Ctrl + Shift + F3"]],
+["Formula Auditing",["Trace Precedents|⬅️|Draws arrows to cells feeding the formula.|Alt + M, P","Trace Dependents|➡️|Draws arrows to cells that use this cell.|Alt + M, D","Remove Arrows|🚫|Clears audit arrows.|Alt + M, A, A","Show Formulas|ƒ|Shows formulas instead of results.|Ctrl + `","Error Checking|⚠️|Finds and explains formula errors.|Alt + M, K","Evaluate Formula|🔬|Steps through a formula part by part.|Alt + M, V","Watch Window|👁️|Monitors chosen cells while you work elsewhere.|Alt + M, W"]],
+["Calculation",["Calculation Options|⚙️|Switch between Automatic and Manual calculation.|Alt + M, X","Calculate Now|🔃|Recalculates the whole workbook.|F9","Calculate Sheet|📃|Recalculates only the current sheet.|Shift + F9"]]],
+"Data":[
+["Get & Transform",["Get Data|🗄️|Imports data from files, web, databases (Power Query).|Alt + A, G (varies)","From Text/CSV|📄|Imports a CSV or text file.|Alt + A, T (varies)","From Web|🌐|Imports a table from a web page.|Alt key tips (Alt + A)","Refresh All|🔄|Updates all connected data and pivots.|Ctrl + Alt + F5","Queries & Connections|🔌|Shows your Power Query queries.|Alt key tips (Alt + A)"]],
+["Sort & Filter",["Sort A to Z|🔼|Sorts ascending.|Alt + A, S, A","Sort Z to A|🔽|Sorts descending.|Alt + A, S, D","Custom Sort|↕️|Sorts by multiple levels.|Alt + A, S, S","Filter|🔻|Shows or hides the filter dropdowns.|Ctrl + Shift + L","Clear Filter|❎|Clears all filters.|Alt + A, C","Reapply|♻️|Reapplies filter after data changes.|Ctrl + Alt + L","Advanced Filter|🧪|Filters with complex criteria or copies results elsewhere.|Alt + A, Q"]],
+["Data Tools",["Text to Columns|⫿|Splits text into columns by delimiter.|Alt + A, E","Flash Fill|⚡|Fills the pattern you typed as an example.|Ctrl + E","Remove Duplicates|♊|Deletes repeated rows.|Alt + A, M","Data Validation|✅|Restricts input, creates dropdown lists.|Alt + A, V, V","Consolidate|🧱|Combines data from several ranges.|Alt + A, N","Relationships|🔗|Links tables in the data model.|Alt + A, Z","What-If Analysis|🔮|Goal Seek, Scenario Manager, Data Table.|Alt + A, W","Forecast Sheet|🔭|Creates a future forecast chart from time data.|Alt key tips (Alt + A)"]],
+["Outline",["Group|📦|Groups rows or columns so you can collapse them.|Shift + Alt + Right Arrow","Ungroup|📤|Ungroups rows or columns.|Shift + Alt + Left Arrow","Subtotal|➕|Inserts subtotals for each group.|Alt + A, B"]],
+["Analyze",["Data Analysis|📐|ToolPak add-in for regression, t-test, ANOVA (enable first).|Alt key tips (Alt + A, Y)","Solver|🎯|Finds the best solution under constraints (enable add-in).|Alt key tips (Alt + A, V)"]]],
+"Review":[
+["Proofing",["Spelling|🔡|Checks spelling.|F7","Thesaurus|📖|Finds synonyms.|Shift + F7","Check Accessibility|♿|Finds issues that make the file hard to use for some people.|Alt + R, A","Smart Lookup|🔍|Searches the web for the selected word.|Alt key tips (Alt + R)"]],
+["Language",["Translate|🌍|Translates selected text.|Alt + R, L"]],
+["Comments",["New Comment|💬|Adds a threaded comment.|Ctrl + Shift + F2","New Note|📝|Adds a cell note.|Shift + F2","Delete Comment|🗑️|Deletes the selected comment.|Alt + R, D","Show Comments|👀|Shows all comments.|Alt key tips (Alt + R)"]],
+["Protect",["Protect Sheet|🔒|Prevents changes to cells you locked.|Alt + R, P, S","Protect Workbook|🔐|Prevents adding, moving or deleting sheets.|Alt + R, P, W","Allow Edit Ranges|✍️|Lets certain ranges stay editable on a protected sheet.|Alt + R, U"]]],
+"View":[
+["Workbook Views",["Normal|🧾|Default editing view.|Alt + W, L","Page Break Preview|✂️|Shows where pages will break when printed.|Alt + W, I","Page Layout|📃|Shows the sheet as printed pages with headers.|Alt + W, P","Custom Views|🗃️|Saves your display and print settings.|Alt + W, C"]],
+["Show",["Gridlines|▥|Turns the gridlines on or off.|Alt + W, V, G","Formula Bar|✏️|Shows or hides the formula bar.|Alt + W, F, B (varies)","Headings|🔠|Shows or hides row and column headings.|Alt + W, V, H"]],
+["Zoom",["Zoom|🔍|Sets a custom zoom level.|Alt + W, Q","100%|💯|Resets zoom to 100%.|Alt + W, J","Zoom to Selection|🎯|Zooms so the selected cells fill the window.|Alt + W, G"]],
+["Window",["New Window|🪟|Opens the same workbook in another window.|Alt + W, N","Arrange All|🔲|Tiles all open workbooks.|Alt + W, A","Freeze Panes|🧊|Keeps top rows or left columns visible while scrolling.|Alt + W, F, F","Split|➗|Splits the window into scrollable panes.|Alt + W, S","Hide Window|🙈|Hides the current workbook window.|Alt + W, H","Unhide Window|🐵|Shows hidden windows.|Alt + W, U","Switch Windows|🔁|Switch between open workbooks.|Alt + W, W (or Ctrl + F6)"]],
+["Macros",["Macros|⏺️|View or run macros; record new ones.|Alt + F8 (list), Alt + W, M"]]],
+"Developer":[
+["Code",["Visual Basic|💻|Opens the VBA code editor.|Alt + F11","Macros|📼|Lists and runs macros.|Alt + F8","Record Macro|⏺️|Records your actions as VBA code.|Alt + T, M, R"]],
+["Controls",["Insert Controls|🔘|Adds buttons, checkboxes and dropdowns to a sheet.|Alt key tips (Alt + L)"]]]
+};
+// Extra info for grid parts
+const GQ={"corner":"Select All|⬜|Selects the entire sheet.|Ctrl + A|Top left of grid","col":"Column Header|🔠|Click to select a whole column. Right-click for insert, delete, hide, width.|Ctrl + Space (select column)|Top of grid","row":"Row Header|🔢|Click to select a whole row.|Shift + Space (select row)|Left of grid","cell":"Cell|▭|The basic box for data. Type to enter, F2 to edit, Enter to confirm, Esc to cancel.|F2 (edit)|Grid"};
+const $=s=>document.querySelector(s);
+const info=$("#info");let all=[];
+function show(n,ic,d,sk,loc){info.innerHTML="";const a=document.createElement("div");a.className="ic";a.textContent=ic;const b=document.createElement("div");
+const h=document.createElement("h2");h.textContent=n;const p=document.createElement("p");p.textContent=d;const s=document.createElement("p");s.innerHTML="<b>Shortcut:</b> ";
+sk.split(/ or |, (?=[A-Z])/).forEach((k,i)=>{if(i)s.append("  ·  ");const e=document.createElement("kbd");e.textContent=k;s.append(e)});
+const l=document.createElement("p");l.className="loc";l.textContent="Location: "+loc;b.append(h,p,s,l);info.append(a,b)}
+const tabs=$("#tabs"),rib=$("#rib");
+function render(t){rib.innerHTML="";[...tabs.children].forEach(x=>x.classList.toggle("on",x.textContent===t));
+D[t].forEach(([g,items])=>{const G=document.createElement("div");G.className="grp";const B=document.createElement("div");B.className="btns";
+items.forEach(s=>{const [n,ic,d,k]=s.split("|");const b=document.createElement("button");b.className="t";b.innerHTML="<i></i><span></span>";b.firstChild.textContent=ic;b.lastChild.textContent=n;
+b.onclick=()=>{rib.querySelectorAll(".t.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");show(n,ic,d,k,t+" tab › "+g+" group")};B.append(b)});
+const L=document.createElement("div");L.className="glabel";L.textContent=g;G.append(B,L);rib.append(G)})}
+Object.keys(D).forEach(t=>{const b=document.createElement("button");b.className="tab";b.textContent=t;b.onclick=()=>render(t);tabs.append(b);
+D[t].forEach(([g,items])=>items.forEach(s=>all.push({s,t,g})))});
+render("Home");
+// grid
+const rows=[["Region","Product","Sales","Date","Qty","Status"],["North","Laptop",52000,"2026-01-05",4,"Paid"],["South","Phone",31000,"2026-01-09",6,"Paid"],["East","Tablet",18500,"2026-01-12",3,"Due"],["West","Laptop",47500,"2026-01-18",5,"Paid"],["North","Phone",29000,"2026-02-02",5,"Due"],["South","Laptop",61000,"2026-02-11",7,"Paid"],["East","Phone",26500,"2026-02-20",4,"Paid"],["West","Tablet",15000,"2026-02-25",2,"Due"],["North","Tablet",20500,"2026-03-04",3,"Paid"],["South","Phone",33500,"2026-03-10",6,"Paid"]];
+const cols="ABCDEFGH".split("");const g=$("#grid");
+let h="<tr><th data-g='corner'></th>"+cols.map(c=>"<th data-g='col'>"+c+"</th>").join("")+"</tr>";
+for(let r=0;r<16;r++){h+="<tr><th data-g='row'>"+(r+1)+"</th>"+cols.map((c,i)=>"<td data-c='"+c+(r+1)+"'>"+((rows[r]&&rows[r][i])??"")+"</td>").join("")+"</tr>"}
+g.innerHTML=h;
+g.onclick=e=>{const t=e.target;if(t.dataset.g){const q=GQ[t.dataset.g].split("|");show(...q)}
+else if(t.dataset.c){g.querySelectorAll(".s").forEach(x=>x.classList.remove("s"));t.classList.add("s");$("#nb").textContent=t.dataset.c;$("#fv").textContent=t.textContent;
+const q=GQ.cell.split("|");show(q[0]+" "+t.dataset.c,q[1],q[2],q[3],q[4]);
+const n=+t.textContent;document.querySelectorAll(".stat span")[1].innerHTML=isNaN(n)||t.textContent===""?"Average: 0 &nbsp; Count: 0 &nbsp; Sum: 0":"Average: "+n+" &nbsp; Count: 1 &nbsp; Sum: "+n}};
+document.addEventListener("click",e=>{const q=e.target.closest("[data-q]");if(q){const a=q.dataset.q.split("|");show(a[0],a[1],a[2],a[3],a[4]||"")}
+if(!e.target.closest("#q,.res")){const r=$(".res");if(r)r.remove()}});
+// search
+$("#q").oninput=e=>{const v=e.target.value.toLowerCase();let r=$(".res");if(r)r.remove();if(!v)return;
+const m=all.filter(x=>x.s.split("|")[0].toLowerCase().includes(v)||x.s.split("|")[2].toLowerCase().includes(v)).slice(0,12);
+r=document.createElement("div");r.className="res";document.body.append(r);
+if(!m.length){r.textContent="No tool found";r.style.padding="8px";return}
+m.forEach(x=>{const a=x.s.split("|");const d=document.createElement("div");d.textContent=a[1]+"  "+a[0]+"  ("+x.t+")";
+d.onclick=()=>{render(x.t);show(a[0],a[1],a[2],a[3],x.t+" tab › "+x.g+" group");r.remove();e.target.value="";
+[...rib.querySelectorAll(".t")].find(b=>b.lastChild.textContent===a[0])?.classList.add("on")};r.append(d)})};
+document.addEventListener("keydown",e=>{if(e.altKey&&e.key.toLowerCase()==="q"){e.preventDefault();$("#q").focus()}});
+</script>
+</body>
+</html>
